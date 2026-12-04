@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<edges xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/edges_file.xsd">
+    <!-- Main East-West Arterial (2 lanes per direction, 50 km/h = 13.89 m/s) -->
+    <edge id="W_J1"  from="W"  to="J1" priority="3" numLanes="2" speed="13.89"/>
+    <edge id="J1_J2" from="J1" to="J2" priority="3" numLanes="2" speed="13.89"/>
+    <edge id="J2_J3" from="J2" to="J3" priority="3" numLanes="2" speed="13.89"/>
+    <edge id="J3_E"  from="J3" to="E"  priority="3" numLanes="2" speed="13.89"/>
+
+    <edge id="E_J3"  from="E"  to="J3" priority="3" numLanes="2" speed="13.89"/>
+    <edge id="J3_J2" from="J3" to="J2" priority="3" numLanes="2" speed="13.89"/>
+    <edge id="J2_J1" from="J2" to="J1" priority="3" numLanes="2" speed="13.89"/>
+    <edge id="J1_W"  from="J1" to="W"  priority="3" numLanes="2" speed="13.89"/>
+
+    <!-- Cross-street at J1 (1 lane per direction, 40 km/h = 11.11 m/s) -->
+    <edge id="N1_J1" from="N1" to="J1" priority="2" numLanes="1" speed="11.11"/>
+    <edge id="J1_S1" from="J1" to="S1" priority="2" numLanes="1" speed="11.11"/>
+    <edge id="S1_J1" from="S1" to="J1" priority="2" numLanes="1" speed="11.11"/>
+    <edge id="J1_N1" from="J1" to="N1" priority="2" numLanes="1" speed="11.11"/>
+
+    <!-- Cross-street at J2 (1 lane per direction, 40 km/h = 11.11 m/s) -->
+    <edge id="N2_J2" from="N2" to="J2" priority="2" numLanes="1" speed="11.11"/>
+    <edge id="J2_S2" from="J2" to="S2" priority="2" numLanes="1" speed="11.11"/>
+    <edge id="S2_J2" from="S2" to="J2" priority="2" numLanes="1" speed="11.11"/>
+    <edge id="J2_N2" from="J2" to="N2" priority="2" numLanes="1" speed="11.11"/>
+
+    <!-- Cross-street at J3 (1 lane per direction, 40 km/h = 11.11 m/s) -->
+    <edge id="N3_J3" from="N3" to="J3" priority="2" numLanes="1" speed="11.11"/>
+    <edge id="J3_S3" from="J3" to="S3" priority="2" numLanes="1" speed="11.11"/>
+    <edge id="S3_J3" from="S3" to="J3" priority="2" numLanes="1" speed="11.11"/>
+    <edge id="J3_N3" from="J3" to="N3" priority="2" numLanes="1" speed="11.11"/>
+</edges>

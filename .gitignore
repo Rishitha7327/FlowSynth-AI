@@ -1,0 +1,27 @@
+# Python / Virtual Environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+
+# Frontend / Node
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Local SQLite DB & Runtime API Outputs
+backend/*.db
+backend/*.sqlite*
+data/synthetic/api_*.csv
+
+# Local Backups & Logs
+data/backups/
+*.log
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

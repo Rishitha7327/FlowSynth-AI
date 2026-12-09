@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_source": "SUMO 1.25.0 via TraCI (10s sampling interval, 1800s horizon, 20 edges)",
+  "metadata_columns": [
+    {
+      "name": "simulation_time",
+      "dtype": "float64",
+      "unit": "seconds",
+      "expected_range": [10.0, 1800.0],
+      "step_interval": 10.0,
+      "role": "chronological_index"
+    },
+    {
+      "name": "scenario",
+      "dtype": "string",
+      "allowed_values": ["normal", "congestion", "incident"],
+      "scenario_id_map": {
+        "normal": 0,
+        "congestion": 1,
+        "incident": 2
+      },
+      "role": "condition_label"
+    },
+    {
+      "name": "edge_id",
+      "dtype": "string",
+      "expected_count": 20,
+      "role": "series_group_key"
+    }
+  ],
+  "numerical_features": [
+    {
+      "name": "vehicle_count",
+      "dtype": "int64",
+      "unit": "vehicles",
+      "min_valid": 0.0,
+      "normalization": "minmax_0_1",
+      "zero_semantics": "empty_edge"
+    },
+    {
+      "name": "average_speed",
+      "dtype": "float64",
+      "unit": "m/s",
+      "min_valid": 0.0,
+      "normalization": "minmax_0_1",
+      "zero_semantics": "empty_edge_when_vehicle_count_0_else_stopped_queue"
+    },
+    {
+      "name": "traffic_flow",
+      "dtype": "float64",
+      "unit": "vehicles/hour",
+      "min_valid": 0.0,
+      "normalization": "log1p_then_minmax_0_1",
+      "zero_semantics": "no_flow_empty_or_stopped"
+    },
+    {
+      "name": "density",
+      "dtype": "float64",
+      "unit": "vehicles/km",
+      "min_valid": 0.0,
+      "normalization": "log1p_then_minmax_0_1",
+      "zero_semantics": "empty_edge"
+    },
+    {
+      "name": "occupancy",
+      "dtype": "float64",
+      "unit": "percentage (0-100)",
+      "min_valid": 0.0,
+      "max_valid": 100.0,
+      "normalization": "minmax_0_1",
+      "zero_semantics": "empty_edge"
+    },
+    {
+      "name": "waiting_time",
+      "dtype": "float64",
+      "unit": "seconds",
+      "min_valid": 0.0,
+      "normalization": "log1p_then_minmax_0_1",
+      "zero_semantics": "no_halted_vehicles"
+    }
+  ],
+  "transformation_config": {
+    "log1p_features": ["traffic_flow", "density", "waiting_time"],
+    "zero_indicator_features": ["vehicle_count", "average_speed", "traffic_flow", "waiting_time"],
+    "preserve_exact_zeros": true,
+    "clip_validation": false
+  },
+  "sequence_config": {
+    "group_by": ["scenario", "edge_id"],
+    "sort_by": "simulation_time",
+    "seq_len": 24,
+    "stride": 1,
+    "expected_steps_per_series": 180,
+    "expected_windows_per_series_full": 157
+  },
+  "leakage_policy": {
+    "random_row_split_allowed": false,
+    "scaler_fit_scope": "train_split_only",
+    "chronological_split_purge_gap_steps": 23,
+    "multi_seed_recommendation": "Generate 3-5 independent seeded runs per scenario for training and 1-2 held-out seeded runs for final evaluation."
+  }
+}

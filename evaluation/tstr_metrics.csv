@@ -1,0 +1,9 @@
+regime,scenario,n_samples,mae,rmse,r2
+TRTR (Real->Real),normal,3140,0.6216,0.887,0.8882
+TRTR (Real->Real),congestion,3140,0.8542,1.2853,0.9965
+TRTR (Real->Real),incident,3140,0.7913,1.2061,0.9731
+TRTR (Real->Real),overall,9420,0.7557,1.1392,0.9941
+TSTR (Syn->Real),normal,3140,2.2536,2.6474,0.0044
+TSTR (Syn->Real),congestion,3140,15.7851,25.7867,-0.4103
+TSTR (Syn->Real),incident,3140,4.3135,7.572,-0.0589
+TSTR (Syn->Real),overall,9420,7.4507,15.5917,-0.1114

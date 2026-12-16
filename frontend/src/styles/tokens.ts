@@ -1,0 +1,21 @@
+export const DESIGN_TOKENS = {
+  colors: {
+    primaryGreen: '#28CB8B',
+    greenHover: '#388E3B',
+    greenDark: '#237D31',
+    greenMid: '#43A046',
+    greenSoft: '#EBF9F3',
+    charcoal: '#263238',
+    neutralBg: '#F5F7FA',
+    white: '#FFFFFF',
+    grey: '#717171',
+    border: '#E2E8F0',
+    infoBlue: '#2194F3',
+    infoBlueSoft: '#EBF5FE',
+    warningAmber: '#D97706',
+    warningSoft: '#FEF3C7',
+    dangerRed: '#DC2626',
+    dangerSoft: '#FEE2E2',
+  },
+  chartPalette: ['#28CB8B', '#263238', '#2194F3', '#43A046', '#717171', '#237D31'],
+} as const;
